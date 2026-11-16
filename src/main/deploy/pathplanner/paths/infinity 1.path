@@ -3,25 +3,41 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.467022727272727,
-        "y": 4.024693181818182
+        "x": 2.866940966011068,
+        "y": 4.010661896250256
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.1880227272727275,
-        "y": 1.0563295454545463
+        "x": 4.148747763864378,
+        "y": 1.8548774800850256
       },
       "isLocked": false,
       "linkedName": "Start Point 1"
     },
     {
       "anchor": {
-        "x": 12.856534090909092,
+        "x": 8.334901610017889,
         "y": 4.024693181818182
       },
       "prevControl": {
-        "x": 9.698425657174155,
-        "y": 6.734765470974811
+        "x": 6.890840787119857,
+        "y": 3.0046869409660095
+      },
+      "nextControl": {
+        "x": 10.434195605265105,
+        "y": 5.507520596413066
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 13.851538461538462,
+        "y": 3.8321824686940964
+      },
+      "prevControl": {
+        "x": 14.127370304114491,
+        "y": 5.454722719141323
       },
       "nextControl": null,
       "isLocked": false,
@@ -30,23 +46,23 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.22821576763485152,
+      "waypointRelativePos": 0.1,
       "rotationDegrees": 0.0
     },
     {
-      "waypointRelativePos": 0.5601659751037306,
+      "waypointRelativePos": 0.3,
       "rotationDegrees": 32.68559786217049
     },
     {
-      "waypointRelativePos": 0.8033195020746888,
+      "waypointRelativePos": 0.4,
       "rotationDegrees": -11.93325787846435
     }
   ],
   "constraintZones": [
     {
       "name": "Constraints Zone",
-      "minWaypointRelativePos": 0.4138957816377107,
-      "maxWaypointRelativePos": 0.6560794044665027,
+      "minWaypointRelativePos": 0.2,
+      "maxWaypointRelativePos": 0.35,
       "constraints": {
         "maxVelocity": 0.3,
         "maxAcceleration": 5.0,
@@ -61,7 +77,7 @@
   "eventMarkers": [
     {
       "name": "Intake",
-      "waypointRelativePos": 0.36228287841191065,
+      "waypointRelativePos": 0.2,
       "endWaypointRelativePos": 0.6620347394540979,
       "command": null
     }
@@ -82,7 +98,7 @@
   "folder": null,
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -110.22485943116813
+    "rotation": -92.2906100426464
   },
   "useDefaultConstraints": false
 }
