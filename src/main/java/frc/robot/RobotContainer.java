@@ -90,6 +90,13 @@ public class RobotContainer {
         joystick.L1().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
         drivetrain.registerTelemetry(logger::telemeterize);
+
+        // Elevator: D-pad (the 4 arrow buttons on the left side of the PS5 controller)
+        // Down = L1 (lowest), Left = L2, Right = L3, Up = L4 (highest)
+        joystick.povDown().onTrue(elevator.goToL1());
+        joystick.povLeft().onTrue(elevator.goToL2());
+        joystick.povRight().onTrue(elevator.goToL3());
+        joystick.povUp().onTrue(elevator.goToL4());
     }
 
     public Command getAutonomousCommand() {
