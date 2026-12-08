@@ -16,9 +16,13 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
+import frc.robot.Robot;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.elevator.Elevator;
+import frc.robot.subsystems.shooter.Shooter;
+import frc.robot.subsystems.shooter.ShooterIOHardware;
+import frc.robot.subsystems.shooter.ShooterIOSim;
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -38,6 +42,9 @@ public class RobotContainer {
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
     public final Elevator elevator = new Elevator();
+
+    // TODO verify if this is safe and wise
+    public final Shooter shooter = new Shooter(Robot.isReal() ? new ShooterIOHardware() : new ShooterIOSim());
 
     public RobotContainer() {
         configureBindings();
@@ -86,6 +93,9 @@ public class RobotContainer {
 
         // Reset the field-centric heading on left bumper press.
         joystick.L1().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
+
+        // R2 held → spin up the shooter and fire
+        joystick.R2().whileTrue(shooter.shoot());
 
         drivetrain.registerTelemetry(logger::telemeterize);
     }
