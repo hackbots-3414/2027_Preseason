@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Users\\\\Public\\\\wpilib\\\\2026\\\\jdk\"; cd \"c:\\\\Users\\\\bczdo\\\\code\\\\2027_Preseason\"; .\\\\gradlew build 2>&1)"
+    ]
+  }
+}
